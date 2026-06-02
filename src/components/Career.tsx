@@ -35,15 +35,25 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Associate Software Engineer</h4>
+                <h5>Sysfore Technologies, Bengaluru</h5>
+              </div>
+                <h3>May 2026 - Present</h3>
+            </div>
+            <p>
+              Contributing to the development of enterprise-grade full-stack applications using Java, Spring Boot, React, and Microsoft .NET technologies. Building secure RESTful services, optimizing database interactions across SQL Server, PostgreSQL, MongoDB, and Redis, and supporting cloud deployments on Microsoft Azure. Working closely with cross-functional Agile teams to deliver scalable, maintainable, and high-quality software solutions.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Full Stack Java Developer (Intern)</h4>
                 <h5>Tap Academy</h5>
               </div>
-              <h3>NOW</h3>
+              <h3>January to April 2026</h3>
             </div>
             <p>
-              Currently undergoing backend development training at Tap Academy, focusing on Core Java, object-oriented programming, and problem-solving techniques.
-Actively applying these concepts by developing practical projects and implementing backend application logic.
-Continuously enhancing my development skills through coding challenges and hands-on experience in building real-world applications.
+              Gained practical experience in Java, OOP, SQL, Spring Boot, and Full Stack Development through project-based learning and hands-on implementation. Designed backend modules, developed REST APIs, integrated databases, and solved algorithmic challenges to strengthen software engineering fundamentals. Applied industry-standard development practices while building real-world applications.
             </p>
           </div>
         </div>

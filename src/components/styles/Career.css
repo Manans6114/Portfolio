@@ -55,14 +55,14 @@
   display: flex;
   width: 40%;
   justify-content: space-between;
-  gap: 50px;
+  gap: 30px;
 }
 
 .career-info h3 {
-  font-size: 48px;
+  font-size: 34px;
   margin: 0;
   font-weight: 500;
-  line-height: 45px;
+  line-height: 38px;
 }
 
 .career-info h4 {
@@ -159,7 +159,7 @@
   }
 
   .career-info h3 {
-    font-size: 40px;
+    font-size: 32px;
   }
 
   .career-info-box p {
@@ -230,7 +230,7 @@
   }
 
   .career-info h3 {
-    font-size: 33px;
+    font-size: 24px;
   }
 
   .career-info-in,
