@@ -38,10 +38,10 @@ const Career = () => {
                 <h4>Associate Software Engineer</h4>
                 <h5>Sysfore Technologies, Bengaluru</h5>
               </div>
-                <h3>May 2026 - Present</h3>
+                <h3>May 2026 - August</h3>
             </div>
             <p>
-              Contributing to the development of enterprise-grade full-stack applications using Java, Spring Boot, React, and Microsoft .NET technologies. Building secure RESTful services, optimizing database interactions across SQL Server, PostgreSQL, MongoDB, and Redis, and supporting cloud deployments on Microsoft Azure. Working closely with cross-functional Agile teams to deliver scalable, maintainable, and high-quality software solutions.
+Developed backend functionality for the Bajaj FCR application using Java, Spring Boot, and REST APIs, contributing to the Failure and Complaint Management workflow. Developed and integrated 10+ REST APIs with request validation, business logic, and exception handling using Spring Boot. Designed database operations using Microsoft SQL Server, wrote SQL queries and stored procedures using SSMS, integrated database access with JPA, and implemented JUnit tests to ensure reliable backend functionality.
             </p>
           </div>
           <div className="career-info-box">
