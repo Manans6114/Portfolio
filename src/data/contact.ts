@@ -39,7 +39,7 @@ export const SOCIALS = [
   },
   {
     name: "Instagram",
-    handle: "@mnan06",
-    url: "https://www.instagram.com/mnan06",
+    handle: "@manan.sharma.9",
+    url: "https://www.instagram.com/manan.sharma.9?bqrl=NzVjNnpkODR6Y3pj",
   },
 ] as const;
