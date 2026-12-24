@@ -20,3 +20,26 @@ export const GMAIL_COMPOSE_URL =
   `&to=${encodeURIComponent(EMAIL)}` +
   `&su=${encodeURIComponent(subject)}` +
   `&body=${encodeURIComponent(body)}`;
+
+export const SOCIALS = [
+  {
+    name: "GitHub",
+    handle: "Manans6114",
+    url: "https://github.com/Manans6114",
+  },
+  {
+    name: "LinkedIn",
+    handle: "manan-sharma",
+    url: "https://www.linkedin.com/in/manan-sharma-28867a259",
+  },
+  {
+    name: "Twitter / X",
+    handle: "@MananSharm64362",
+    url: "https://x.com/MananSharm64362",
+  },
+  {
+    name: "Instagram",
+    handle: "@mnan06",
+    url: "https://www.instagram.com/mnan06",
+  },
+] as const;
