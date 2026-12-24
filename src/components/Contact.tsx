@@ -1,5 +1,6 @@
 import { MdArrowOutward, MdCopyright } from "react-icons/md";
 import "./styles/Contact.css";
+import { EMAIL, GMAIL_COMPOSE_URL } from "../data/contact";
 
 const Contact = () => {
   return (
@@ -10,8 +11,13 @@ const Contact = () => {
           <div className="contact-box">
             <h4>Email</h4>
             <p>
-              <a href="mailto:manansharma127021@gmail.com" data-cursor="disable">
-                manansharma127021@gmail.com
+              <a
+                href={GMAIL_COMPOSE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="disable"
+              >
+                {EMAIL}
               </a>
             </p>
             <h4>Education</h4>

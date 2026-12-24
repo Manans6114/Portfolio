@@ -3,6 +3,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import "./styles/Navbar.css";
+import { EMAIL, GMAIL_COMPOSE_URL } from "../data/contact";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -45,11 +46,13 @@ const Navbar = () => {
         </a>
 
         <a
-          href="mailto:manansharma127021@gmail.com"
+          href={GMAIL_COMPOSE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           className="navbar-connect"
           data-cursor="disable"
         >
-          manansharma127021@gmail.com
+          {EMAIL}
         </a>
 
         <ul>
