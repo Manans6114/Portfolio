@@ -1,13 +1,6 @@
 import { Fragment, MouseEvent, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { IconType } from "react-icons";
-import {
-  FaGithub,
-  FaInstagram,
-  FaLinkedinIn,
-  FaXTwitter,
-} from "react-icons/fa6";
 import {
   MdArrowOutward,
   MdArrowUpward,
@@ -19,13 +12,6 @@ import "./styles/Contact.css";
 import { EMAIL, GMAIL_COMPOSE_URL, SOCIALS } from "../data/contact";
 
 gsap.registerPlugin(useGSAP);
-
-const SOCIAL_ICONS: Record<(typeof SOCIALS)[number]["name"], IconType> = {
-  GitHub: FaGithub,
-  LinkedIn: FaLinkedinIn,
-  "Twitter / X": FaXTwitter,
-  Instagram: FaInstagram,
-};
 
 const MARQUEE_WORDS = ["Let's connect", "Say hello", "Let's work together"];
 
@@ -222,8 +208,7 @@ const Contact = () => {
           <div className="contact-side">
             <h4 className="contact-label contact-reveal">Find me online</h4>
             <div className="contact-social-list">
-              {SOCIALS.map(({ name, handle, url }) => {
-                const Icon = SOCIAL_ICONS[name];
+              {SOCIALS.map(({ name, handle, url, icon: Icon }) => {
                 return (
                   <a
                     key={name}

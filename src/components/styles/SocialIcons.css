@@ -7,42 +7,138 @@
   left: 50%;
   transform: translateX(-50%);
 }
+/* ── Social rail ── */
 .social-icons {
   position: absolute;
   left: -20px;
   bottom: 20px;
   display: none;
   flex-direction: column;
+  align-items: center;
   gap: 8px;
   z-index: 999;
   padding: 10px;
 }
-.social-icons:hover {
-  transition: 0.3s;
-  color: var(--backgroundColor);
+
+/* Thin line above the icons with a light travelling down it */
+.social-line {
+  position: relative;
+  width: 1px;
+  height: 90px;
+  background: linear-gradient(to top, rgba(234, 229, 236, 0.3), transparent);
+  clip-path: inset(0 -10px);
 }
-.social-icons a:hover {
-  color: var(--backgroundColor);
-  /* transform: scale(1.2); */
+
+.social-line::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: 3px;
+  height: 26px;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, transparent, var(--accentColor));
+  box-shadow: 0 0 10px var(--accentColor);
+  animation: social-line-drop 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
-.social-icons span {
+
+@keyframes social-line-drop {
+  from {
+    transform: translateY(-26px);
+  }
+
+  to {
+    transform: translateY(90px);
+  }
+}
+
+/* Glowing bubble that slides to the hovered icon (moved by GSAP) */
+.social-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
   width: 50px;
   height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5eead4, #c4b5fd, #5eead4);
+  background-size: 200% 200%;
+  box-shadow: 0 0 24px rgba(94, 234, 212, 0.45),
+    0 0 48px rgba(196, 181, 253, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  animation: social-indicator-shift 3s ease-in-out infinite alternate;
+}
+
+@keyframes social-indicator-shift {
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+.social-item {
   position: relative;
-  display: flex;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
 }
-.social-icons a {
-  --siLeft: 50%;
-  --siTop: 50%;
-  position: absolute;
-  left: var(--siLeft, 50%);
-  top: var(--siTop, 50%);
-  transform: translate(-50%, -50%);
-  display: flex;
+
+.social-item a {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
   font-size: 23px;
-  will-change: left, top;
-  transition: transform 0.3s ease-out;
+  color: #eae5ec;
+  transition: color 0.3s, opacity 0.3s;
 }
+
+.social-icons.is-hovering .social-item a {
+  opacity: 0.35;
+}
+
+.social-icons .social-item.is-active a {
+  opacity: 1;
+  color: var(--backgroundColor);
+}
+
+/* Name that slides out next to the hovered icon */
+.social-label {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 14px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  background: rgba(10, 14, 23, 0.85);
+  backdrop-filter: blur(6px);
+  color: var(--accentColor);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-10px, -50%);
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.social-item.is-active .social-label {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .social-line::after,
+  .social-indicator {
+    animation: none;
+  }
+}
+
 .resume-button {
   position: absolute;
   z-index: 99;

@@ -1,3 +1,10 @@
+import {
+  FaGithub,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+} from "react-icons/fa6";
+
 export const EMAIL = "manansharma127021@gmail.com";
 
 const subject = "Reaching out after visiting your portfolio";
@@ -24,21 +31,25 @@ export const GMAIL_COMPOSE_URL =
 export const SOCIALS = [
   {
     name: "GitHub",
+    icon: FaGithub,
     handle: "Manans6114",
     url: "https://github.com/Manans6114",
   },
   {
     name: "LinkedIn",
+    icon: FaLinkedinIn,
     handle: "manan-sharma",
     url: "https://www.linkedin.com/in/manan-sharma-28867a259",
   },
   {
     name: "Twitter / X",
+    icon: FaXTwitter,
     handle: "@MananSharm64362",
     url: "https://x.com/MananSharm64362",
   },
   {
     name: "Instagram",
+    icon: FaInstagram,
     handle: "@manan.sharma.9",
     url: "https://www.instagram.com/manan.sharma.9?bqrl=NzVjNnpkODR6Y3pj",
   },
