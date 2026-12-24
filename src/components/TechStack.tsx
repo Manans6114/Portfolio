@@ -13,25 +13,29 @@ import {
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
-  "/images/api.png",
+  "/images/nextjs.webp",
+  "/images/react.webp",
+  "/images/springboot.webp",
+  "/images/javascript.webp",
+  "/images/java.png",
+  "/images/mongo.webp",
+  "/images/mysql.webp",
   "/images/postgresSql.png",
   "/images/docker.png",
   "/images/git.png",
-  "/images/java.png",
-  "/images/javascript.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
+  "/images/api.png",
   // "/images/postman.webp",
   // "/images/maven.webp",
-  "/images/react.webp",
-  "/images/Springboot.png"
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-const spheres = [...Array(30)].map(() => ({
+// Textures are dealt out in turn so every tech gets a ball, even on mobile
+// where only the first 16 spheres are shown.
+const spheres = [...Array(30)].map((_, i) => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
+  texture: i % textures.length,
 }));
 
 type SphereProps = {
@@ -210,11 +214,11 @@ const TechStack = () => {
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
           <Pointer isActive={isActive} />
-          {visibleSpheres.map((props, i) => (
+          {visibleSpheres.map(({ scale, texture }, i) => (
             <SphereGeo
               key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
+              scale={scale}
+              material={materials[texture]}
               isActive={isActive}
             />
           ))}
