@@ -15,21 +15,17 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
-                <h4></h4>
-                <h5></h5>
+                <h4>Machine Learning Intern</h4>
+                <h5>Innovartan Technologies, Noida</h5>
               </div>
-              <h3></h3>
+              <h3>October 2026 - Present</h3>
             </div>
             <p>
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-              </div>
-              <h3></h3>
-            </div>
-            <p>
+              Building AI-powered applications by integrating Large Language
+              Models (LLMs) into new and existing systems. Designing autonomous
+              AI agents and multi-agent workflows to automate business and
+              educational processes. Collaborating with product and engineering
+              teams to prototype, test, and improve scalable AI solutions.
             </p>
           </div>
           <div className="career-info-box">
