@@ -19,31 +19,20 @@ const SocialIcons = () => {
   const [active, setActive] = useState<number | null>(null);
   const { isLoading } = useLoading();
 
-  // Entrance: the line grows, then the icons pop in one by one.
+  // Entrance: the icons pop in one by one.
   useGSAP(
     () => {
       if (isLoading) return;
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap
-          .timeline({ delay: 0.8 })
-          .from(".social-line", {
-            scaleY: 0,
-            transformOrigin: "bottom",
-            duration: 0.8,
-            ease: "power3.out",
-          })
-          .from(
-            ".social-item",
-            {
-              x: -40,
-              autoAlpha: 0,
-              duration: 0.7,
-              stagger: 0.1,
-              ease: "back.out(1.7)",
-            },
-            "-=0.4"
-          );
+        gsap.from(".social-item", {
+          x: -40,
+          autoAlpha: 0,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: "back.out(1.7)",
+          delay: 0.8,
+        });
       });
     },
     { scope: railRef, dependencies: [isLoading] }
@@ -134,7 +123,6 @@ const SocialIcons = () => {
         ref={railRef}
         onMouseLeave={onRailLeave}
       >
-        <span className="social-line" aria-hidden="true" />
         <span className="social-indicator" ref={indicatorRef} />
         {SOCIALS.map(({ name, url, icon: Icon }, index) => (
           <div
