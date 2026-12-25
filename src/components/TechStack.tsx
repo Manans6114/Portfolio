@@ -12,30 +12,33 @@ import {
 } from "@react-three/rapier";
 
 const textureLoader = new THREE.TextureLoader();
+// The skills listed in WhatIDo.tsx, plus Next.js
 const imageUrls = [
-  "/images/nextjs.webp",
   "/images/react.webp",
-  "/images/springboot.webp",
+  "/images/nextjs.webp",
   "/images/javascript.webp",
+  "/images/html5.webp",
+  "/images/css3.webp",
   "/images/java.png",
-  "/images/mongo.webp",
+  "/images/springboot.webp",
+  "/images/api.png",
+  "/images/microservices.webp",
   "/images/mysql.webp",
   "/images/postgresSql.png",
+  "/images/mongo.webp",
+  "/images/redis.webp",
   "/images/docker.png",
+  "/images/kafka.webp",
   "/images/git.png",
-  "/images/api.png",
-  // "/images/postman.webp",
-  // "/images/maven.webp",
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
-// Textures are dealt out in turn so every tech gets a ball, even on mobile
-// where only the first 16 spheres are shown.
-const spheres = [...Array(30)].map((_, i) => ({
+// One ball per skill
+const spheres = textures.map((_, i) => ({
   scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-  texture: i % textures.length,
+  texture: i,
 }));
 
 type SphereProps = {
@@ -222,11 +225,6 @@ const TechStack = () => {
     );
   }, []);
 
-  const visibleSpheres = useMemo(
-    () => (isMobile ? spheres.slice(0, 16) : spheres),
-    [isMobile]
-  );
-
   return (
     <div className="techstack">
       <h2> My Techstack</h2>
@@ -255,7 +253,7 @@ const TechStack = () => {
         <directionalLight position={[0, 5, -4]} intensity={2} />
         <Physics gravity={[0, 0, 0]}>
           <Pointer isActive={isActive} />
-          {visibleSpheres.map(({ scale, texture }, i) => (
+          {spheres.map(({ scale, texture }, i) => (
             <SphereGeo
               key={i}
               scale={scale}
