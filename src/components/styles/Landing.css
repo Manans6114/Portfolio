@@ -346,6 +346,15 @@ h2.landing-info-h2 {
   }
 }
 
+/* The social icons appear from 900px, but this text stays at the bottom left
+   until 1025px, so move it to the right of the icons. */
+@media screen and (min-width: 900px) and (max-width: 1024px) {
+  .landing-info {
+    box-sizing: border-box;
+    padding-left: 60px;
+  }
+}
+
 @media screen and (min-width: 1025px) {
   .character-model {
     height: 100vh;
@@ -445,7 +454,8 @@ h2.landing-info-h2 {
     right: 0;
     left: 0;
     transform: none;
-    bottom: 24px;
+    /* Clears the fixed resume button (about 46px tall including its offset) */
+    bottom: 56px;
     margin: 0 auto;
     text-align: center;
   }
@@ -468,6 +478,14 @@ h2.landing-info-h2 {
     margin-left: 0;
     height: 1.2em;
     font-size: clamp(34px, 11vw, 46px);
+    /* Same fade as the ::after strip, but on the letters, so no dark box shows
+       over the character's shirt. */
+    -webkit-mask: linear-gradient(0deg, transparent 40%, #000 110%) top / 100% 120% no-repeat;
+    mask: linear-gradient(0deg, transparent 40%, #000 110%) top / 100% 120% no-repeat;
+  }
+
+  .landing-info-h2::after {
+    display: none;
   }
 
   .character-model {

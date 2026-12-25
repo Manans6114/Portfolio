@@ -49,7 +49,9 @@ a:hover {
 
 main {
   opacity: 1;
-  transition: 0.3s;
+  /* Opacity only: animating the width made the 3D character measure a stale
+     size when the window got wider. */
+  transition: opacity 0.3s;
 }
 
 .main-active {
