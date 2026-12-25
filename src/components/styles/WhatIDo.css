@@ -434,6 +434,48 @@
     line-height: 1.45;
   }
 }
+/* Phones and small tablets: both cards are always open, so the skills show
+   without tapping. Cards size to their content instead of expanding. */
+@media only screen and (max-width: 900px) {
+  .what-box:last-child,
+  .what-box-in {
+    height: auto;
+    min-height: 0;
+  }
+  /* Shown from the start so the sections below are measured correctly */
+  .what-box-in {
+    --cardPadding: 30px;
+    display: flex;
+  }
+  .what-content,
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-noTouch:hover ~ .what-content,
+  .what-box-in:hover .what-noTouch:not(:hover),
+  .what-content.what-sibling {
+    height: auto;
+    min-height: 0;
+    padding: var(--cardPadding);
+  }
+  .what-content-in {
+    height: auto;
+  }
+  .what-content h5,
+  .what-content-flex {
+    opacity: 1;
+  }
+  .what-arrow {
+    display: none;
+  }
+  .what-border2 svg {
+    height: 100%;
+  }
+}
+@media only screen and (max-width: 550px) {
+  .what-box-in {
+    --cardPadding: 22px;
+  }
+}
 @media only screen and (min-width: 1950px) {
   .what-box h2 {
     font-size: 7rem;
