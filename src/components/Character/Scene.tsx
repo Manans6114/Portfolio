@@ -53,8 +53,13 @@ const Scene = () => {
       let progress = setProgress((value) => setLoading(value));
       const { loadCharacter } = setCharacter(renderer, scene, camera);
 
+      // The model can finish loading after this effect was cleaned up (React
+      // StrictMode mounts twice in development). Adding it then would leave a
+      // second, frozen character in the shared scene.
+      let isDisposed = false;
+
       loadCharacter().then((gltf) => {
-        if (gltf) {
+        if (gltf && !isDisposed) {
           const animations = setAnimations(gltf);
           hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
           mixer = animations.mixer;
@@ -106,8 +111,21 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+
+      // Skip drawing while the character is scrolled out of view. GSAP parks it
+      // exactly on the top edge, so -1px is needed for that to count as hidden.
+      let isNearViewport = true;
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isNearViewport = entry.isIntersecting;
+        },
+        { rootMargin: "-1px" }
+      );
+      visibilityObserver.observe(canvasDiv.current);
+
+      let frameId = 0;
       const animate = () => {
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -123,10 +141,13 @@ const Scene = () => {
         if (mixer) {
           mixer.update(delta);
         }
-        renderer.render(scene, camera);
+        if (isNearViewport) renderer.render(scene, camera);
       };
       animate();
       return () => {
+        isDisposed = true;
+        cancelAnimationFrame(frameId);
+        visibilityObserver.disconnect();
         clearTimeout(debounce);
         scene.clear();
         renderer.dispose();

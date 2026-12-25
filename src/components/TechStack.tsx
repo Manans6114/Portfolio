@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment } from "@react-three/drei";
 import { EffectComposer, N8AO } from "@react-three/postprocessing";
 import {
@@ -87,7 +87,10 @@ function SphereGeo({
         position={[0, 0, 1.2 * scale]}
         args={[0.15 * scale, 0.275 * scale]}
       />
+      {/* Never culled: the balls start out of view, and must still be drawn
+          during warm-up so they don't cause a freeze when they first appear. */}
       <mesh
+        frustumCulled={false}
         castShadow
         receiveShadow
         scale={scale}
@@ -129,6 +132,44 @@ function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
     >
       <BallCollider args={[2]} />
     </RigidBody>
+  );
+}
+
+const aoEffect = <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />;
+
+// Frames drawn after load even if off screen, so shaders and textures are
+// already on the GPU by the time the section scrolls into view.
+const WARM_UP_FRAMES = 60;
+
+// Draws the scene only while the canvas is near the viewport. Physics keeps
+// running, so the balls are in the same place they would be otherwise.
+function VisibleOnlyEffects() {
+  const canvas = useThree((state) => state.gl.domElement);
+  const [isNearViewport, setIsNearViewport] = useState(true);
+  const [isWarm, setIsWarm] = useState(false);
+  const warmUpFrames = useRef(0);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsNearViewport(entry.isIntersecting),
+      { rootMargin: "200px" }
+    );
+    observer.observe(canvas);
+    return () => observer.disconnect();
+  }, [canvas]);
+
+  // The positive priority also stops R3F from drawing the scene itself while
+  // the composer is disabled.
+  useFrame(() => {
+    if (isWarm) return;
+    warmUpFrames.current += 1;
+    if (warmUpFrames.current >= WARM_UP_FRAMES) setIsWarm(true);
+  }, 1);
+
+  return (
+    <EffectComposer enabled={isNearViewport || !isWarm} enableNormalPass={false}>
+      {aoEffect}
+    </EffectComposer>
   );
 }
 
@@ -228,9 +269,7 @@ const TechStack = () => {
           environmentIntensity={0.5}
           environmentRotation={[0, 4, 2]}
         />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
+        <VisibleOnlyEffects />
       </Canvas>
     </div>
   );
